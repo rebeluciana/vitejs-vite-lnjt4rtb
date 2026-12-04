@@ -408,7 +408,7 @@ function App() {
         <header>
           <div>
             <p className="eyebrow">SEU PAINEL FINANCEIRO</p>
-            <h1>{tab === 'Visão Geral' ? 'Olá, Luciana.' : tab}</h1>
+            <h1>{tab === 'Visão Geral' ? `Olá, ${user.email.split('@')[0]}.` : tab}</h1>
             <p className="muted">
               Acompanhe suas escolhas e faça seu dinheiro trabalhar por você.
             </p>
