@@ -62,10 +62,10 @@ const starter = {
 
 function App() {
   const [data, setData] = useState(starter)
-const [user, setUser] = useState(null)
-const [loading, setLoading] = useState(true)
-  );
+  const [user, setUser] = useState(null)
+  const [loading, setLoading] = useState(true)
   const [tab, setTab] = useState('Visão Geral');
+
   const [period, setPeriod] = useState(currentKey);
   const [notice, setNotice] = useState('');
   const [form, setForm] = useState({
@@ -306,21 +306,11 @@ const [loading, setLoading] = useState(true)
       limit: '',
       color: '#16a36a'
     })
-  
+
     setNotice('Cartão cadastrado.')
-  } event.preventDefault();
-    if (!cardForm.name || !cardForm.limit) return;
-    setData((d) => ({
-      ...d,
-      cards: [
-        ...d.cards,
-        { ...cardForm, id: uid(), limit: Number(cardForm.limit) },
-      ],
-    }));
-    setCardForm({ name: '', last4: '', limit: '', color: '#16a36a' });
-    setNotice('Cartão cadastrado.');
-  };
+  }
   const remove = async (id) => {
+
     const { error } = await supabase
       .from('transactions')
       .delete()
